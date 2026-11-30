@@ -1,11 +1,7 @@
-.PHONY: build72 build74 build80 build81 build82 build83 git-hooks composer-install composer-update shell tests-php7 tests-php8 phpstan psalm ecs-check ecs-fix code-quality coverage-php7 coverage-php8 pre-commit
+.PHONY: build74 build80 build81 build82 build83 git-hooks composer-install composer-update shell tests-php7 tests-php8 phpstan psalm ecs-check ecs-fix code-quality coverage-php7 coverage-php8 pre-commit
 IMAGE_NAME=smithsfjs-php-cli
 PHPUNIT_PATH=./vendor/bin/phpunit
 DOCKER_RUN=docker run  --volume $$(pwd):/var/www/html $(IMAGE_NAME)
-
-build72:
-	@docker build . -f Dockerfile -t $(IMAGE_NAME):latest --build-arg BASE_IMAGE=php:7.2-cli-alpine3.12 --build-arg XDEBUG_VERSION=3.1.6
-	@make git-hooks
 
 build74:
 	@docker build . -f Dockerfile -t $(IMAGE_NAME):latest --build-arg BASE_IMAGE=php:7.4-cli-alpine3.16 --build-arg XDEBUG_VERSION=3.1.6
