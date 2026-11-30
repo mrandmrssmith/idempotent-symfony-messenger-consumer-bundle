@@ -3,6 +3,7 @@
 
 # Code tools
 .phpunit.result.cache
+codesniffer
 coverage/
 
 # Composer

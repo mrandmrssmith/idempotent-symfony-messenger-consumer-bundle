@@ -1,4 +1,4 @@
-.PHONY: build74 build80 build81 build82 build83 git-hooks composer-install composer-update shell tests-php7 tests-php8 phpstan psalm ecs-check ecs-fix code-quality coverage-php7 coverage-php8 pre-commit
+.PHONY: build74 build80 build81 build82 build83 git-hooks composer-install composer-update shell tests-php7 tests-php8 phpstan psalm ecs-check ecs-fix code-quality coverage-php7 coverage-php8 phpcompat-config phpcompat-83-src pre-commit
 IMAGE_NAME=smithsfjs-php-cli
 PHPUNIT_PATH=./vendor/bin/phpunit
 DOCKER_RUN=docker run  --volume $$(pwd):/var/www/html $(IMAGE_NAME)
@@ -67,6 +67,14 @@ coverage-php7:
 coverage-php8: DOCKER_RUN=docker run  -e XDEBUG_MODE=coverage --volume $$(pwd):/var/www/html $(IMAGE_NAME)
 coverage-php8:
 	@$(DOCKER_RUN) XDEBUG_MODE=coverage vendor/bin/phpunit -c phpunit-11.xml.dist --coverage-html ./coverage
+
+phpcompat-config:
+	@$(DOCKER_RUN) vendor/bin/phpcs --config-set installed_paths vendor/phpcompatibility/php-compatibility
+	@mkdir -p codesniffer
+
+phpcompat-83-src:
+	@make phpcompat-config
+	@$(DOCKER_RUN) php -d memory_limit=2G ./vendor/bin/phpcs -p . --ignore=./vendor/* --standard=PHPCompatibility --runtime-set testVersion 7.4-8.3 --extensions=php,inc,lib --report-full=./codesniffer/report-83
 
 pre-commit:
 	config/git-hooks/pre-commit
