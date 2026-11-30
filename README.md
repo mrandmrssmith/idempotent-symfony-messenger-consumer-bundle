@@ -10,12 +10,12 @@ It uses messenger events to handle incoming and processed or failed messages.
 
 ## Requirements
 
-| PHP          | Symfony                      |
-|--------------|------------------------------|
-| 7.4, 8.0–8.3 | 3.4, 4.4, 5.4, 6.4, 7.4      |
+| PHP          | Symfony       |
+|--------------|---------------|
+| 7.4, 8.0–8.3 | 5.4, 6.4, 7.4 |
 
-Tested in CI with: PHP 7.4 + Symfony 3.4 (lowest), PHP 7.4 + Symfony 5.4,
-PHP 8.1 + Symfony 6.4 and PHP 8.3 + Symfony 7.4.
+Tested in CI with: PHP 7.4 + lowest dependencies (Symfony 5.4),
+PHP 7.4 + Symfony 5.4, PHP 8.1 + Symfony 6.4 and PHP 8.3 + Symfony 7.4.
 
 ## Installation
 

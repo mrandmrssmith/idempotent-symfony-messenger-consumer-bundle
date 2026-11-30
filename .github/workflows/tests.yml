@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Lowest supported versions: PHP 7.4 + Symfony 3.4
+          # Lowest supported versions: PHP 7.4 + Symfony 5.4
           - php: '7.4'
             dependencies: lowest
             phpunit-config: phpunit-8.xml.dist
