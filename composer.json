@@ -10,6 +10,9 @@
         "symfony/serializer": "^5.4 || ^6.4 || ^7.4",
         "symfony/property-access": "^5.4 || ^6.4 || ^7.4",
         "symfony/dependency-injection": "^5.4 || ^6.4 || ^7.4",
+        "symfony/config": "^5.4 || ^6.4 || ^7.4",
+        "symfony/event-dispatcher": "^5.4 || ^6.4 || ^7.4",
+        "symfony/http-kernel": "^5.4 || ^6.4 || ^7.4",
         "mrandmrssmith/idempotent-consumer-bundle": "^1.0 || ^2.0"
     },
     "authors": [
