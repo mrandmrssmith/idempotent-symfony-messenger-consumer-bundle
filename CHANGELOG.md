@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [2.0.0] - 2026-12-08
 
 ### Added
 - Support for PHP 8.0–8.3 and Symfony 6.4 / 7.4.
